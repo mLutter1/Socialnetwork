@@ -1,0 +1,17 @@
+DROP TABLE IF EXISTS likes;
+DROP TABLE IF EXISTS user_event_status;
+DROP TABLE IF EXISTS group_events;
+DROP TABLE IF EXISTS group_comments;
+DROP TABLE IF EXISTS group_posts;
+DROP TABLE IF EXISTS comments;
+DROP TABLE IF EXISTS post_categories;
+DROP TABLE IF EXISTS posts;
+DROP TABLE IF EXISTS memberships;
+DROP TABLE IF EXISTS groups;
+DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS messages;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS user_status;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS chatRoom;
+DROP TABLE IF EXISTS chatRoomMembers;
