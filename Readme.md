@@ -76,8 +76,8 @@ sudo apt install build-essential
 ```
 
 ## Team
-- [@jvillem](https://01.kood.tech/git/jvillem)
-- [@mlutter](https://01.kood.tech/git/mlutter)
-- [@mpuusaag](https://01.kood.tech/git/mpuusaag)
-- [@skoppelm](https://01.kood.tech/git/skoppelm)
-- [@ykaneko](https://01.kood.tech/git/ykaneko)
+- [@jvillem]
+- [@mlutter]
+- [@mpuusaag]
+- [@skoppelm]
+- [@ykaneko]
