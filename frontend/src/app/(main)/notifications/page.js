@@ -22,7 +22,11 @@ export default function Notifications() {
           const data = JSON.parse(event.data)
           if (data.type === "follow_request") {
             alert(data.payload)
-            setNotifications([...notifications, data.payload])
+            // functional update so this effect doesn't need to re-run on every change
+            setNotifications((prev) => [
+              ...prev,
+              Array.isArray(data.payload) ? data.payload : [data.payload],
+            ])
           }
         };
       } catch (error) {
@@ -30,7 +34,7 @@ export default function Notifications() {
       }
     };
     load();
-  }, [notifications]);
+  }, []);
 
   useEffect(() => {
     const GetNoti = async () => {
@@ -39,13 +43,14 @@ export default function Notifications() {
         credentials: "include",
       })
       const data = await res.json()
-      setNotifications([...notifications, data])
+      setNotifications((prev) => [...prev, Array.isArray(data) ? data : []])
       } catch(err) {
         console.error(err)
       }
     }
+    // fetch once on page load; new requests arrive through the websocket
     GetNoti()
-  }, [notifications])
+  }, [])
 
   useEffect(() => {
     const findNickname = async () => {
