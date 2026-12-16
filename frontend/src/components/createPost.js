@@ -53,39 +53,40 @@ export default function CreatePost() {
       >
         <form
           id="CreatePost"
-          className="flex flex-col justify-center border border-gray-300 p-6 rounded-lg shadow-md bg-white"
+          className="card flex flex-col justify-center gap-1 p-6"
           onSubmit={handleSubmit}
         >
+          <h2 className="mb-4 text-base font-bold">Create a post</h2>
           <label
             htmlFor="postTitle"
-            className="mb-2 text-lg font-semibold text-gray-700"
+            className="mb-1 text-sm font-semibold text-slate-600"
           >
-            Post Title
+            Title
           </label>
           <input
             type="text"
             id="postTitle"
             name="postTitle"
             placeholder="Enter post title"
-            className="mb-4 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:bg-primary"
+            className="input mb-4"
           />
 
           <label
             htmlFor="postBody"
-            className="mb-2 text-lg font-semibold text-gray-700"
+            className="mb-1 text-sm font-semibold text-slate-600"
           >
-            Post Body
+            What&apos;s on your mind?
           </label>
           <textarea
             id="postBody"
             name="postBody"
             placeholder="Enter post body"
-            className="mb-4 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:bg-primary"
+            className="input mb-4"
           ></textarea>
 
           <label
             htmlFor="image"
-            className="mb-2 text-lg font-semibold text-gray-700"
+            className="mb-1 text-sm font-semibold text-slate-600"
           >
             Upload Image
           </label>
@@ -93,17 +94,17 @@ export default function CreatePost() {
             type="file"
             id="image"
             name="image"
-            className="mb-4 w-full p-2 border border-gray-300 rounded-md focus:bg-primary"
+            className="mb-4 w-full rounded-xl border border-dashed border-brdr bg-secondary/50 p-3"
           />
           <label
             htmlFor="privacy"
-            className="mb-2 text-lg font-semibold text-gray-700"
+            className="mb-1 text-sm font-semibold text-slate-600"
           >
             Privacy
           </label>
           <Select
             name="privacy"
-            className="mb-4 p-2 border border-gray-300 rounded-md focus:bg-primary focus:outline-none focus:ring-2 focus:ring-accent"
+            className="input mb-4"
             aria-label="profile-type"
             value={option}
             onChange={OnChange}
@@ -113,10 +114,10 @@ export default function CreatePost() {
             <option value="private">private</option>
           </Select>
           {option === "private" ? 
-          <div>
-            <p>Choose which followers see this</p>
+          <div className="mb-4 rounded-xl bg-secondary/60 p-4 space-y-2 text-sm">
+            <p className="font-semibold text-slate-600">Choose which followers see this</p>
             {followers.map((follower) => (
-            <div key={follower.id}>
+            <div key={follower.id} className="flex items-center gap-2">
             <input type="checkbox" name="followers" value={follower.id} key={follower.id}/>
             {" " + follower.nickname}
             </div>
@@ -126,7 +127,7 @@ export default function CreatePost() {
           : ""}
           <button
             type="submit"
-            className="bg-accent w-full text-white rounded-lg p-3 transition-colors hover:bg-accentDark"
+            className="btn-primary w-full py-2.5"
           >
             Create Post
           </button>

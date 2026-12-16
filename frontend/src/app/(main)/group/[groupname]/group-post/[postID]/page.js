@@ -89,7 +89,7 @@ export default function GroupPost({ params }) {
       <Link
         href={`/group/${decodedGroupname}`}
         title={`${decodedGroupname}`}
-        className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+        className="link"
       >
         ◀︎ Back to the group
       </Link>
@@ -97,15 +97,15 @@ export default function GroupPost({ params }) {
       <Link
         href={`/group/${decodedGroupname}/group-post`}
         title={`${decodedGroupname}`}
-        className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+        className="link"
       >
         ◀︎ Back to the group posts
       </Link>
       {/* Post */}
       {post && (
-        <div key={post.postId} className="bg-secondary p-4 rounded-lg m-4">
+        <div key={post.postId} className="tile p-5 my-4">
           <a
-            className="flex flex-row items-center"
+            className="flex flex-row items-center font-semibold"
             href={`/profile/${post.nickname}`}
           >
             <ProfileImage
@@ -114,11 +114,11 @@ export default function GroupPost({ params }) {
               height={100}
               size={40}
               avatar={"/avatar/" + post.userId}
-              className={"rounded-full mr-3 w-auto h-16"}
+              className={"avatar mr-3 h-11 w-11"}
             />
             {post.nickname || "loading..."}
           </a>
-          <h1 className="text-xl font-bold">{post.subject}</h1>
+          <h1 className="mt-3 text-lg font-bold">{post.subject}</h1>
           <p>{post.content}</p>
           {post.image ? (
             <UploadImage
@@ -126,7 +126,7 @@ export default function GroupPost({ params }) {
               alt="post image"
               width={500}
               height={500}
-              className="w-auto h-48"
+              className="mt-3 max-h-56 w-auto rounded-xl object-cover"
             />
           ) : (
             ""
@@ -146,10 +146,10 @@ export default function GroupPost({ params }) {
         comments.map((comment) => (
           <div
             key={comment.commentId}
-            className="bg-secondary p-2 rounded-lg m-2"
+            className="tile p-4 my-3"
           >
             <a
-              className="flex flex-row items-center"
+              className="flex flex-row items-center font-semibold"
               href={`/profile/${comment.nickname}`}
             >
               <ProfileImage
@@ -158,7 +158,7 @@ export default function GroupPost({ params }) {
                 height={100}
                 size={40}
                 avatar={"/avatar/" + comment.userId}
-                className={"rounded-full mr-3 w-auto h-16"}
+                className={"avatar mr-3 h-11 w-11"}
               />
               {comment.nickname || "loading..."}
             </a>
@@ -169,7 +169,7 @@ export default function GroupPost({ params }) {
                 alt="comment image"
                 width={500}
                 height={500}
-                className="w-auto h-48"
+                className="mt-3 max-h-56 w-auto rounded-xl object-cover"
               />
             ) : (
               ""

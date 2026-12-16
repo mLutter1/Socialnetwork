@@ -12,10 +12,11 @@ export default function Popup({ isError, message, onClose, time }) {
 
   return (
     <div
-      className={`fixed bottom-0 left-0 p-4 m-10 rounded shadow-lg transition-all ${
-        isError ? "bg-red-500 text-white" : "bg-green-500 text-black"
+      className={`fixed bottom-6 left-6 z-50 flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lift transition-all ${
+        isError ? "bg-rose-500" : "bg-emerald-500"
       }`}
     >
+      <span className="text-base">{isError ? "⚠" : "✓"}</span>
       {message}
     </div>
   );

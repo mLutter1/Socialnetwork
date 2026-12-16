@@ -8,9 +8,9 @@ export default function RenderGroupPost(post, groupData) {
   console.log(post);
   return (
     <div>
-      <div key={post.Id} className="bg-secondary p-4 rounded-lg m-4">
+      <div key={post.Id} className="tile p-5 my-4">
         <a
-          className="flex flex-row items-center"
+          className="flex flex-row items-center font-semibold"
           href={`/profile/${post.nickname}`}
         >
           <ProfileImage
@@ -19,11 +19,11 @@ export default function RenderGroupPost(post, groupData) {
             height={100}
             size={40}
             avatar={"/avatar/" + post.Id}
-            className={"rounded-full mr-3 w-auto h-16"}
+            className={"avatar mr-3 h-11 w-11"}
           />
           {post.nickname || "loading..."}
         </a>
-        <h1 className="text-xl font-bold">{post.subject}</h1>
+        <h1 className="mt-3 text-lg font-bold">{post.subject}</h1>
         <p>{post.content}</p>
         {post.image ? (
           <UploadImage
@@ -31,7 +31,7 @@ export default function RenderGroupPost(post, groupData) {
             alt="post image"
             width={500}
             height={500}
-            className="w-auto h-80"
+            className="mt-3 w-full max-h-96 rounded-xl object-cover"
           />
         ) : null}
         <Link

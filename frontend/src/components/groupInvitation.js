@@ -41,30 +41,30 @@ const GroupInvitation = ({ invitations, onAcceptOrReject }) => {
   }
 
   return (
-    <div className="bg-orange-100 p-4 mb-4 rounded-lg">
-      <h2 className="text-lg text-accent font-bold mb-2">
+    <div className="bg-amber-50 border border-amber-200 p-4 mb-4 rounded-xl">
+      <h2 className="section-title mb-3">
         You have received group invitations:
       </h2>
       <div>
         {invitations.length !== 0 && (
           <ul className="list-disc pl-5 marker:text-txtColor">
             {invitations.map((invitation) => (
-              <li className="ml-2 text-gray-600 mb-2" key={invitation.title}>
+              <li className="text-muted mb-2" key={invitation.title}>
                 <Link
                   href={`/group/${invitation.title}`}
-                  className="text-txtColor hover:underline font-bold mr-4"
+                  className="link mr-4"
                 >
                   {invitation.title}
                 </Link>
                 <button
                   onClick={() => handleInvitationStatus(invitation, "approve")}
-                  className="mr-2 transition-colors ease-in hover:bg-accentDark bg-accent text-white rounded-lg p-2 py-0.5"
+                  className="btn-primary !py-1 mr-2"
                 >
                   Accept
                 </button>
                 <button
                   onClick={() => handleInvitationStatus(invitation, "reject")}
-                  className="transition-colors ease-in hover:bg-red-700 bg-red-600 text-white rounded-lg p-2 py-0.5"
+                  className="btn-danger !py-1"
                 >
                   Reject
                 </button>

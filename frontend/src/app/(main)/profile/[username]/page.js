@@ -179,19 +179,21 @@ export default function Profile({ params }) {
 
   // for private profile
   if (!isOwner && userData && !userData.public && !followsUser) {
-    return <div>This profile is private. <button className="bg-secondary p-2 rounded-lg" onClick={sendFollowRequest}>Follow user to see info</button></div>;
+    return (
+      <div className="flex flex-col items-center py-12 text-center">
+        <div className="grid h-14 w-14 place-items-center rounded-full bg-accentSoft text-2xl">🔒</div>
+        <p className="mt-4 text-lg font-semibold">This profile is private</p>
+        <p className="mt-1 text-sm text-muted">Follow this user to see their posts and info.</p>
+        <button className="btn-primary mt-5" onClick={sendFollowRequest}>Send follow request</button>
+      </div>
+    );
   }
 
   // show profile (public)
   return (
     <div className="profile-page">
-      {isOwner && (
-        <ProfilePrivacyToggle
-          initialPublicStatus={userData.public}
-          username={username}
-        />
-      )}
-      <div className="flex flex-row items-center">
+      <div className="-mx-6 -mt-6 mb-16 h-32 rounded-t-2xl bg-gradient-to-r from-indigo-500 via-indigo-400 to-sky-400 sm:-mx-8 sm:-mt-8" />
+      <div className="-mt-28 flex flex-row flex-wrap items-end gap-4">
         {
           <ProfileImage
             alt="Profile Image"
@@ -199,43 +201,50 @@ export default function Profile({ params }) {
             height={100}
             size={40}
             avatar={"/avatar/" + userData.id}
-            className={"rounded-full mr-3 w-auto h-16"}
+            className={"avatar h-28 w-28 !ring-4"}
           />
         }
-        <div className="ml-10">
-          <h1 className="text-2xl">{userData.nickname}</h1>
-          <p className="text-gray-600">
+        <div className="flex-1 pb-1">
+          <h1 className="text-3xl font-bold tracking-tight">{userData.nickname}</h1>
+          <p className="text-muted">
             {userData.firstname} {userData.lastname}
           </p>
-          <p className="text-gray-600">{userData.email}</p>
-          <p className="text-gray-600">
-            Date of Birth: {formatDate(userData.dob)}
+          <p className="text-sm text-muted">
+            {userData.email} · Born {formatDate(userData.dob)}
           </p>
         </div>
         {isOwner ? (
           ""
         ) : followsUser ? (
-          <button onClick={unFollowUser}>UnFollow</button>
+          <button className="btn-secondary mb-1" onClick={unFollowUser}>Unfollow</button>
         ) : (
-          <button onClick={sendFollowRequest}>Follow</button>
+          <button className="btn-primary mb-1" onClick={sendFollowRequest}>Follow</button>
         )}
       </div>
+      {isOwner && (
+        <div className="mt-6">
+          <ProfilePrivacyToggle
+            initialPublicStatus={userData.public}
+            username={username}
+          />
+        </div>
+      )}
       <div>
-        <h2 className="mt-4 text-lg text-accent font-bold">About Me</h2>
-        <p className="ml-2 text-gray-600">{userData.aboutMe}</p>
+        <h2 className="mt-8 mb-3 section-title">About Me</h2>
+        <p className="text-muted">{userData.aboutMe}</p>
       </div>
       <div>
-        <h2 className="mt-4 text-lg text-accent font-bold">Posts</h2>
+        <h2 className="mt-8 mb-3 section-title">Posts</h2>
         {posts.length === 0 ? (
-          <p className="ml-2 text-gray-600">No posts yet</p>
+          <p className="text-muted">No posts yet</p>
         ) : (
           <ul>
             {posts.map((post) => (
-              <li className="ml-2 text-gray-600" key={post.postId}>
+              <li className="text-muted" key={post.postId}>
                 <Link
                   href={`/post/${post.postId}`}
                   title={post.subject}
-                  className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+                  className="link"
                 >
                   {post.subject}, {formatDate(post.creationDate)}
                 </Link>
@@ -243,17 +252,17 @@ export default function Profile({ params }) {
             ))}
           </ul>
         )}
-        <h2 className="mt-4 text-lg text-accent font-bold">Following</h2>
+        <h2 className="mt-8 mb-3 section-title">Following</h2>
         {following.length === 0 ? (
-          <p className="ml-2 text-gray-600">You are not following anybody</p>
+          <p className="text-muted">You are not following anybody</p>
         ) : (
           <ul>
             {following.map((user) => (
-              <li className="ml-2 text-gray-600" key={user.id}>
+              <li className="text-muted" key={user.id}>
                 <Link
                   href={`/profile/${user.nickname}`}
                   title={user.nickname}
-                  className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+                  className="link"
                 >
                   {user.nickname}
                 </Link>
@@ -261,17 +270,17 @@ export default function Profile({ params }) {
             ))}
           </ul>
         )}
-        <h2 className="mt-4 text-lg text-accent font-bold">Followers</h2>
+        <h2 className="mt-8 mb-3 section-title">Followers</h2>
         {followers.length === 0 ? (
-          <p className="ml-2 text-gray-600">You dont have any followers</p>
+          <p className="text-muted">You dont have any followers</p>
         ) : (
           <ul>
             {followers.map((user) => (
-              <li className="ml-2 text-gray-600" key={user.id}>
+              <li className="text-muted" key={user.id}>
                 <Link
                   href={`/profile/${user.nickname}`}
                   title={user.nickname}
-                  className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+                  className="link"
                 >
                   {user.nickname}
                 </Link>

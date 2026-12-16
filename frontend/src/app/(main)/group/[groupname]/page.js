@@ -130,11 +130,11 @@ export default function Group({ params }) {
   return (
     <div className="group-page">
       {/* Main Section */}
-      <div className="flex flex-row items-center">
+      <div className="flex flex-row items-center font-semibold">
         <div className="ml-2">
           {/* Public Section */}
-          <h1 className="text-2xl text-accent font-bold">{groupData.title}</h1>
-          <p className="mb-4 text-gray-600">{groupData.description}</p>
+          <h1 className="text-2xl font-bold tracking-tight">{groupData.title}</h1>
+          <p className="mb-4 text-muted">{groupData.description}</p>
 
           {memberStatus == "none" ? (
             <div>Loading...</div>
@@ -148,7 +148,7 @@ export default function Group({ params }) {
                     <div className="w-full">
                       <label
                         htmlFor="invitedUser"
-                        className="mb-2 text-lg text-accent font-bold"
+                        className="section-title mb-3"
                       >
                         Invite Users to Group
                       </label>
@@ -159,7 +159,7 @@ export default function Group({ params }) {
                         value={invitedUser}
                         onChange={(e) => setInvitedUser(e.target.value)}
                         required
-                        className="p-2 rounded-lg w-full max-w-full"
+                        className="input max-w-full"
                         placeholder="Enter username"
                       />
                     </div>
@@ -169,7 +169,7 @@ export default function Group({ params }) {
                   </form>
 
                   {/* Group Posts */}
-                  <h2 className="mt-4 mb-2 text-lg text-accent font-bold">
+                  <h2 className="mt-8 mb-3 section-title">
                     Group Posts
                   </h2>
                   {posts &&
@@ -186,7 +186,7 @@ export default function Group({ params }) {
                     href={`/group/${encodeURIComponent(
                       groupData.title
                     )}/group-post`}
-                    className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+                    className="link"
                   >
                     {posts.length <= 2
                       ? "Create new post"
@@ -194,7 +194,7 @@ export default function Group({ params }) {
                   </Link>
 
                   {/* Group Events */}
-                  <h2 className="mt-4 mb-2 text-lg text-accent font-bold">
+                  <h2 className="mt-8 mb-3 section-title">
                     Group Events
                   </h2>
                   {events &&
@@ -208,7 +208,7 @@ export default function Group({ params }) {
                     href={`/group/${encodeURIComponent(
                       groupData.title
                     )}/group-event`}
-                    className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+                    className="link"
                   >
                     {events && events.length > 2
                       ? "Show more & create new event"
@@ -221,7 +221,7 @@ export default function Group({ params }) {
               {memberStatus === "none" || memberStatus === undefined ? (
                 <button
                   onClick={requestToJoin}
-                  className="mt-2 transition-colors ease-in hover:bg-accentDark bg-accent text-white rounded-lg p-2"
+                  className="btn-primary mt-3"
                 >
                   Sent Join Request to Group
                 </button>
@@ -233,7 +233,7 @@ export default function Group({ params }) {
                   <Link
                     href={"/notification"}
                     title="invited"
-                    className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+                    className="link"
                   >
                     You are invited to this group. Respond to your group
                     invitation on notification page.

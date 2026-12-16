@@ -28,7 +28,7 @@ export default function ProfileImage({
 }, [])
 
   return (
-    <div className="overflow-hidden">
+    <div className="shrink-0">
       <Image
         rel="preload"
         src={url || "https://churchthemes.com/wp-content/uploads/2016/07/google-maps-oops-something-went-wrong.png"}

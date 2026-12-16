@@ -14,7 +14,7 @@ const RenderList = ({ items, showMoreState, setShowMoreState, type }) => {
                   ? "group"
                   : "profile"
               }/${item}`}
-              className="text-txtColor hover:underline"
+              className="font-medium hover:text-accent transition-colors"
             >
               {item}
             </Link>
@@ -30,7 +30,7 @@ const showMore = (state, setState) => {
   return (
     <button
       onClick={() => setState(!state)}
-      className="hover:underline flex items-center"
+      className="mt-2 flex items-center text-sm font-medium text-accent hover:text-accentDark"
     >
       {state ? "Show Less" : "Show More"}
       <span className={`ml-1 transform ${state ? "rotate-180" : ""}`}>▼</span>

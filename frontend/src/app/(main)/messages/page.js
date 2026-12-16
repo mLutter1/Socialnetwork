@@ -211,27 +211,27 @@ useEffect(() => {
   }, []);
 
   return (
-    <div className="flex h-[80vh]">
+    <div className="flex h-[75vh]">
       {/* Main section for messages */}
-      <main className="flex-1 p-4">
-        <header className="border-b pb-2 mb-4">
-          <h2 className="text-xl font-bold">Messages</h2>
+      <main className="flex-1 flex flex-col min-w-0">
+        <header className="border-b border-brdr pb-3 mb-4">
+          <h2 className="mt-3 text-lg font-bold">Messages</h2>
         </header>
 
         {/* Messages container */}
-        <div className="flex flex-col space-y-4 overflow-y-auto h-[calc(80vh-120px)]">
+        <div className="flex flex-col space-y-3 overflow-y-auto flex-1 pr-2">
         {messages.length === 0 ? (
-  <div className="bg-blue-100 p-3 rounded self-start max-w-md">
+  <div className="bg-secondary px-4 py-2.5 rounded-2xl rounded-bl-md self-start max-w-md">
     click on a friend on the right to start messaging
   </div>
 ) : (
   messages.map((message, index) => (
         <div
           key={index}
-          className={`p-3 rounded max-w-md ${
+          className={`px-4 py-2.5 rounded-2xl max-w-md shadow-sm ${
             loggedInUserId === nickname[message.fromUserId]
-              ? "bg-green-100 self-end"
-              : "bg-blue-100 self-start"
+              ? "bg-accent text-white self-end rounded-br-md"
+              : "bg-secondary self-start rounded-bl-md"
           }`}
         >
           <p>{nickname[message.fromUserId]}</p>
@@ -241,11 +241,11 @@ useEffect(() => {
 )}
 
           
-          {/*<div className="bg-blue-100 p-3 rounded self-start max-w-md">Hello! How are you?</div>
-           <div className="bg-green-100 p-3 rounded self-end max-w-md">
+          {/*<div className="bg-secondary px-4 py-2.5 rounded-2xl rounded-bl-md self-start max-w-md">Hello! How are you?</div>
+           <div className="bg-accent text-white px-4 py-2.5 rounded-2xl rounded-br-md self-end max-w-md">
             I'm good, thanks! How about you?
           </div>
-          <div className="bg-blue-100 p-3 rounded self-start max-w-md">
+          <div className="bg-secondary px-4 py-2.5 rounded-2xl rounded-bl-md self-start max-w-md">
             Doing great! Let’s catch up soon.
           </div> */}
         </div>
@@ -257,11 +257,11 @@ useEffect(() => {
             name="message"
             id="message"
             type="text"
-            className="flex-1 border border-gray-300 rounded p-2"
+            className="input flex-1"
             placeholder="Type your message..."
           />
           <div></div>
-          <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+          <button type="submit" className="btn-primary">
             Send
           </button>
         </div>
@@ -269,14 +269,14 @@ useEffect(() => {
       </main>
 
       {/* Sidebar for friends */}
-      <aside className="w-1/4 bg-gray-100 p-4 border-l border-gray-200">
-        <h2 className="text-xl font-bold mb-4">Friends</h2>
+      <aside className="w-1/4 min-w-[200px] bg-secondary/60 p-4 rounded-2xl ml-4 overflow-y-auto">
+        <h2 className="text-lg font-bold mb-4">Friends</h2>
         <ul className="space-y-2">
           {friends.length === 0 ? (
-            <li className="p-2 bg-gray-200 rounded hover:bg-gray-300">No Users Found</li>
+            <li className="rounded-xl bg-white px-3 py-2 text-sm font-medium shadow-sm border border-brdr/70 transition hover:border-accent/40 hover:bg-accentSoft">No Users Found</li>
           ) : (
             friends.map((user) => (
-              <li className="p-2 bg-gray-200 rounded hover:bg-gray-300" key={user.id}>
+              <li className="rounded-xl bg-white px-3 py-2 text-sm font-medium shadow-sm border border-brdr/70 transition hover:border-accent/40 hover:bg-accentSoft" key={user.id}>
               <button key={user.id} id={user.chatId} onClick={switchPrivateChat} >
                 {user.nickname}
               </button>
@@ -284,13 +284,13 @@ useEffect(() => {
             ))
           )}
         </ul>
-        <h2 className="text-xl font-bold mb-4">Groups</h2>
+        <h2 className="text-lg font-bold mb-4">Groups</h2>
         <ul className="space-y-2">
           {groupChats.length === 0 ? (
-            <li className="p-2 bg-gray-200 rounded hover:bg-gray-300">No Groups found</li>
+            <li className="rounded-xl bg-white px-3 py-2 text-sm font-medium shadow-sm border border-brdr/70 transition hover:border-accent/40 hover:bg-accentSoft">No Groups found</li>
           ) : (
             groupChats.map((group, index) => (
-              <li className="p-2 bg-gray-200 rounded hover:bg-gray-300" key={index}>
+              <li className="rounded-xl bg-white px-3 py-2 text-sm font-medium shadow-sm border border-brdr/70 transition hover:border-accent/40 hover:bg-accentSoft" key={index}>
               <button key={index} id={group.chatId} onClick={switchChat} >
                 {group.title}
               </button>
@@ -307,7 +307,7 @@ useEffect(() => {
 /*
 
 return (
-  <div class="flex flex-col justify-center border border-gray-300 p-6 rounded-lg shadow-md bg-white">
+  <div class="card flex flex-col justify-center gap-1 p-6">
     <div>
       <h1>Chat</h1>
       {messages.length === 0 ? (
@@ -319,7 +319,7 @@ return (
       )}
       <form>
         <input type="text" id="message"></input>
-        <button class="bg-accent w-full text-white rounded-lg p-3 transition-colors hover:bg-accentDark" onClick={sendMessage}>Send</button>
+        <button class="btn-primary w-full py-2.5" onClick={sendMessage}>Send</button>
       </form>
     <div className="w-64 h-auto m-3 bg-primary text-txtColor flex flex-col p-2 rounded-lg shadow-lg absolute inset-y-0 right-0">
     <nav className="x-auto flex flex-col space-y-4 overflow-y-auto">

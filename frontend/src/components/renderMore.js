@@ -12,9 +12,9 @@ function RenderMore(posts) {
     <div>
       {/* Render few posts */}
       {postsToShow.map((post) => (
-        <div key={post.postId} className="bg-secondary p-4 rounded-lg m-4">
+        <div key={post.postId} className="tile p-5 my-4">
           <a
-            className="flex flex-row items-center"
+            className="flex flex-row items-center font-semibold"
             href={`/profile/${post.nickname}`}
           >
             <ProfileImage
@@ -23,11 +23,11 @@ function RenderMore(posts) {
               height={100}
               size={40}
               avatar={"/avatar/" + post.userId}
-              className={"rounded-full mr-3 w-auto h-16"}
+              className={"avatar mr-3 h-11 w-11"}
             />
             {post.nickname || "loading..."}
           </a>
-          <h1 className="text-xl font-bold">{post.subject}</h1>
+          <h1 className="mt-3 text-lg font-bold">{post.subject}</h1>
           <p>{post.content}</p>
           {post.image ? (
             <UploadImage
@@ -35,7 +35,7 @@ function RenderMore(posts) {
               alt="post image"
               width={500}
               height={500}
-              className="w-auto h-80"
+              className="mt-3 w-full max-h-96 rounded-xl object-cover"
             />
           ) : null}
           <Link
@@ -51,7 +51,7 @@ function RenderMore(posts) {
       <div className="text-center mt-4">
         <Link
           href={`/group/${encodeURIComponent(groupTitle)}/group-post`}
-          className="text-accent underline"
+          className="link"
         >
           Show more & Create new post
         </Link>
@@ -74,7 +74,7 @@ const RenderList = ({ items, showMoreState, setShowMoreState, type }) => {
                   ? "group"
                   : "profile"
               }/${item}`}
-              className="text-txtColor hover:underline"
+              className="font-medium hover:text-accent transition-colors"
             >
               {item}
             </Link>
@@ -90,7 +90,7 @@ const showMore = (state, setState) => {
   return (
     <button
       onClick={() => setState(!state)}
-      className="hover:underline flex items-center"
+      className="mt-2 flex items-center text-sm font-medium text-accent hover:text-accentDark"
     >
       {state ? "Show Less" : "Show More"}
       <span className={`ml-1 transform ${state ? "rotate-180" : ""}`}>▼</span>

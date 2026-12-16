@@ -57,9 +57,9 @@ export default function RenderEvent({ event }) {
 
   return (
     <div>
-      <div key={event.Id} className="bg-secondary p-4 rounded-lg m-4">
+      <div key={event.Id} className="tile p-5 my-4">
         <a
-          className="flex flex-row items-center"
+          className="flex flex-row items-center font-semibold"
           href={`/profile/${event.nickname}`}
         >
           <ProfileImage
@@ -68,11 +68,11 @@ export default function RenderEvent({ event }) {
             height={100}
             size={40}
             avatar={"http://localhost:8080/avatar/" + event.userId}
-            className={"rounded-full mr-3 w-auto h-16"}
+            className={"avatar mr-3 h-11 w-11"}
           />
           {event.nickname || "loading..."}
         </a>
-        <h1 className="text-xl font-bold">{event.title}</h1>
+        <h1 className="mt-3 text-lg font-bold">{event.title}</h1>
         <p>{event.description}</p>
         <p>Date of the event: {formatDate(event.eventDate)}</p>
         <span className="mr-2">Going to this event: </span>

@@ -49,12 +49,12 @@ export default function CreateGroupPostComment({
     <div className="flex flex-col w-full">
       <form
         id="CreateComment"
-        className="flex flex-col justify-center border border-gray-300 p-6 rounded-lg shadow-md bg-white"
+        className="card flex flex-col justify-center gap-1 p-6"
         onSubmit={handleSubmit}
       >
         <label
           htmlFor="commentBody"
-          className="mb-2 text-lg font-semibold text-gray-700"
+          className="mb-1 text-sm font-semibold text-slate-600"
         >
           {" "}
           Comment
@@ -66,11 +66,11 @@ export default function CreateGroupPostComment({
           value={commentBody}
           onChange={(e) => setCommentBody(e.target.value)}
           required
-          className="mb-4 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:bg-primary"
+          className="input mb-4"
         ></textarea>
         <label
           htmlFor="image"
-          className="mb-2 text-lg font-semibold text-gray-700"
+          className="mb-1 text-sm font-semibold text-slate-600"
         >
           Upload Image
         </label>
@@ -79,11 +79,11 @@ export default function CreateGroupPostComment({
           id="image"
           name="image"
           accept=".png, .jpg, .jpeg, .gif"
-          className="mb-4 w-full p-2 border border-gray-300 rounded-md focus:bg-primary"
+          className="mb-4 w-full rounded-xl border border-dashed border-brdr bg-secondary/50 p-3"
         />
         <button
           type="submit"
-          className="bg-accent w-full text-white rounded-lg p-2 transition-colors hover:bg-accentDark"
+          className="btn-primary w-full py-2.5"
         >
           Create Comment
         </button>

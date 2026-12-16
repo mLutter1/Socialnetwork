@@ -32,11 +32,11 @@ export default function DefaultLayout({ children }) {
   return (
     <>
       <TopBar />
-      <div className="flex w-auto">
+      <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6 sm:px-6">
         <SideBar />
-        <div className="m-3 w-[90vw] bg-primary rounded-lg shadow-lg p-6">
-          <div>{children}</div>
-        </div>
+        <main className="relative min-w-0 flex-1">
+          <div className="card p-6 sm:p-8">{children}</div>
+        </main>
       </div>
     </>
   );

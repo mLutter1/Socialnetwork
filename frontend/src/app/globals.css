@@ -1,3 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-secondary text-txtColor font-sans min-h-screen;
+    background-image: radial-gradient(
+        circle at 0% 0%,
+        rgba(99, 102, 241, 0.08),
+        transparent 40%
+      ),
+      radial-gradient(
+        circle at 100% 100%,
+        rgba(14, 165, 233, 0.06),
+        transparent 40%
+      );
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+
+  /* Sensible defaults for any form control that has no explicit styling */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea,
+  select {
+    @apply bg-white border border-brdr rounded-xl px-3 py-2 text-sm text-txtColor
+      placeholder:text-slate-400 transition
+      focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15;
+  }
+
+  textarea {
+    @apply min-h-[96px] resize-y;
+  }
+
+  input[type="file"] {
+    @apply text-sm text-muted
+      file:mr-3 file:rounded-lg file:border-0 file:bg-accentSoft file:px-3 file:py-1.5
+      file:text-sm file:font-semibold file:text-accent hover:file:bg-indigo-100 file:cursor-pointer;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    @apply accent-accent w-4 h-4 align-middle;
+  }
+
+  label {
+    @apply text-sm font-medium text-slate-600;
+  }
+
+  ul.list-disc {
+    @apply list-none pl-0 space-y-1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-primary rounded-2xl border border-brdr/70 shadow-card;
+  }
+
+  .tile {
+    @apply bg-white rounded-2xl border border-brdr/80 shadow-sm transition hover:shadow-card;
+  }
+
+  .input {
+    @apply w-full;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold
+      transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-sm shadow-accent/30 hover:bg-accentDark;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary text-txtColor hover:bg-slate-200;
+  }
+  .btn-danger {
+    @apply btn bg-rose-500 text-white hover:bg-rose-600;
+  }
+  .btn-success {
+    @apply btn bg-emerald-500 text-white hover:bg-emerald-600;
+  }
+
+  .section-title {
+    @apply text-xs font-bold uppercase tracking-wider text-muted;
+  }
+
+  .link {
+    @apply font-medium text-accent hover:text-accentDark transition-colors;
+  }
+
+  .avatar {
+    @apply rounded-full object-cover ring-2 ring-white shadow-sm;
+  }
+}

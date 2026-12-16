@@ -99,54 +99,71 @@ export default function Home() {
   return (
     <>
       <TopBar />
-      <div className="flex w-auto">
+      <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6 sm:px-6">
         <SideBar />
-        <div className="m-3 w-[90vw] h-[87vh] text-txtColor bg-primary rounded-lg shadow-lg p-6 overflow-y-auto">
-          <h1>Home Page </h1>
-          <CreatePost type="Post" />
-          {post.length > 0 ? (
-            post.map((post) => (
-              <div
-                key={post.postId}
-                className="bg-secondary p-4 rounded-lg m-4"
-              >
-                <a
-                  className="flex flex-row items-center"
-                  href={`/profile/${nickname[post.userId]}`}
-                >
-                  <ProfileImage
-                    alt={post.subject}
-                    width={100}
-                    height={100}
-                    size={40}
-                    avatar={"/avatar/" + post.userId}
-                    className={"rounded-full mr-3 w-auto h-16"}
-                  />
-                  {nickname[post.userId] || "loading..."}
-                </a>
-                <h1 className="text-xl font-bold">{post.subject}</h1>
-                <p>{post.content}</p>
-                {post.image ? (
-                  <UploadImage
-                    upload={"/image/" + post.image}
-                    alt="post image"
-                    width={500}
-                    height={500}
-                    className="w-auto h-80"
-                  />
-
-                ) : (
-                  ""
-                )}
-                <Link href={`/post/${post.postId}`} title="comments">
-                  <IoChatboxOutline />
-                </Link>
+        <main className="min-w-0 flex-1">
+          <div className="mx-auto max-w-2xl">
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold tracking-tight">Home</h1>
+              <p className="text-sm text-muted">
+                What&apos;s happening with the people you follow
+              </p>
+            </div>
+            <CreatePost type="Post" />
+            {post.length > 0 ? (
+              post.map((post) => (
+                <article key={post.postId} className="card my-4 p-5">
+                  <a
+                    className="flex w-fit flex-row items-center font-semibold hover:text-accent transition-colors"
+                    href={`/profile/${nickname[post.userId]}`}
+                  >
+                    <ProfileImage
+                      alt={post.subject}
+                      width={100}
+                      height={100}
+                      size={40}
+                      avatar={"/avatar/" + post.userId}
+                      className={"avatar mr-3 h-11 w-11"}
+                    />
+                    {nickname[post.userId] || "loading..."}
+                  </a>
+                  <h2 className="mt-4 text-lg font-bold">{post.subject}</h2>
+                  <p className="mt-1 whitespace-pre-line leading-relaxed text-slate-700">
+                    {post.content}
+                  </p>
+                  {post.image ? (
+                    <UploadImage
+                      upload={"/image/" + post.image}
+                      alt="post image"
+                      width={500}
+                      height={500}
+                      className="mt-4 w-full max-h-[28rem] rounded-xl object-cover"
+                    />
+                  ) : (
+                    ""
+                  )}
+                  <div className="mt-4 border-t border-brdr pt-3">
+                    <Link
+                      href={`/post/${post.postId}`}
+                      title="comments"
+                      className="inline-flex items-center gap-2 rounded-lg px-2 py-1 text-sm font-medium text-muted transition-colors hover:bg-accentSoft hover:text-accent"
+                    >
+                      <IoChatboxOutline size={18} />
+                      Comments
+                    </Link>
+                  </div>
+                </article>
+              ))
+            ) : (
+              <div className="card p-10 text-center">
+                <p className="font-semibold">No posts yet</p>
+                <p className="mt-1 text-sm text-muted">
+                  Be the first to share something!
+                </p>
               </div>
-            ))
-          ) : (
-            <p>No posts available</p>
-          )}
-        </div>
+            )}
+          </div>
+        </main>
       </div>
     </>
   );

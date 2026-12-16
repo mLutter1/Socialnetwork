@@ -79,7 +79,7 @@ export default function Group({ params }) {
   return (
     <div className="groupPost-page">
       {/* Main Section */}
-      <div className="flex flex-row items-center">
+      <div className="flex flex-row items-center font-semibold">
         <div className="ml-2">
           {memberStatus == "none" ? (
             <div>Loading...</div>
@@ -89,12 +89,12 @@ export default function Group({ params }) {
               <Link
                 href={`/group/${decodedGroupname}`}
                 title={`${decodedGroupname}`}
-                className="text-foreground transition-colors hover:text-accent ease-in hover:underline"
+                className="link"
               >
                 ◀︎ Back to the group
               </Link>
 
-              <h1 className="mt-2 text-2xl text-accent font-bold">
+              <h1 className="mt-2 text-2xl font-bold tracking-tight">
                 {decodedGroupname} Group Events
               </h1>
 

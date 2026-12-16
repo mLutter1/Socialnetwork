@@ -268,7 +268,7 @@ export default function GroupMenu() {
         )}
 
         {/* Create New Group Section */}
-        <h2 className="text-lg text-accent font-bold">Create New Group</h2>
+        <h2 className="section-title mb-2">Create New Group</h2>
         <form onSubmit={OnSubmit} className="w-full">
           <div className="w-full">
             <label htmlFor="title" className="block mt-2">
@@ -281,7 +281,7 @@ export default function GroupMenu() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
-              className="p-2 rounded-lg w-full max-w-full"
+              className="input max-w-full"
             />
           </div>
           <div className="w-full">
@@ -294,19 +294,19 @@ export default function GroupMenu() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               required
-              className="p-2 rounded-lg w-full"
+              className="input"
             />
           </div>
           <button
             type="submit"
-            className="mt-2 transition-colors ease-in hover:bg-accentDark bg-accent text-white rounded-lg p-2 w-full"
+            className="btn-primary mt-3 w-full"
           >
             Create
           </button>
         </form>
 
         {/* User Made Group List Section */}
-        <h2 className="mt-8 text-lg text-accent font-bold">Groups You Made</h2>
+        <h2 className="mt-8 mb-3 section-title">Groups You Made</h2>
         {groupsUserMade.length === 0 ? (
           <p>No groups yet</p>
         ) : (
@@ -319,7 +319,7 @@ export default function GroupMenu() {
         )}
 
         {/* User Joined Group List Section */}
-        <h2 className="mt-8 text-lg text-accent font-bold">
+        <h2 className="mt-8 mb-3 section-title">
           Groups You Joined
         </h2>
         {joinedGroups.length === 0 ? (
@@ -334,7 +334,7 @@ export default function GroupMenu() {
         )}
 
         {/* All Group List Section */}
-        <h2 className="mt-8 text-lg text-accent font-bold">
+        <h2 className="mt-8 mb-3 section-title">
           Browse All Groups
         </h2>
         {groups.length === 0 ? (

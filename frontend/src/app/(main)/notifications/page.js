@@ -110,13 +110,13 @@ export default function Notifications() {
         {notifications.map((followRequest) => {
           return followRequest.map((obj, i) => {
             return (
-              <article className="bg-secondary p-4 rounded-lg m-4 flex justify-between w-[30vw]" id={obj.toUserId} key={i}>
+              <article className="tile p-4 my-3 flex items-center justify-between gap-4 max-w-xl" id={obj.toUserId} key={i}>
                 <main>
                   <h1>FollowRequest from {nickname[obj.fromUserId]}</h1>
                 </main>
                 <aside>
-                  <button className="bg-green-700 ml-4 rounded-lg p-2 text-white"  onClick={handleAccept} from={obj.fromUserId} to={obj.toUserId} key="Accept">accept</button>
-                  <button className="bg-red-700 ml-2 rounded-lg p-2 text-white" onClick={handleDecline} from={obj.fromUserId} to={obj.toUserId} key="Decline">decline</button>
+                  <button className="btn-success ml-4"  onClick={handleAccept} from={obj.fromUserId} to={obj.toUserId} key="Accept">accept</button>
+                  <button className="btn-danger ml-2" onClick={handleDecline} from={obj.fromUserId} to={obj.toUserId} key="Decline">decline</button>
                 </aside>
               </article>
             )

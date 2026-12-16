@@ -63,14 +63,14 @@ export default function GroupEvent({
       >
         <form
           id="CreateGroupEvent"
-          className="flex flex-col justify-center border border-gray-300 p-6 rounded-lg shadow-md bg-white"
+          className="card flex flex-col justify-center gap-1 p-6"
           onSubmit={handleSubmit}
           encType="multipart/form-data"
         >
           {/* Event Title */}
           <label
             htmlFor="eventTitle"
-            className="mb-2 text-lg font-semibold text-gray-700"
+            className="mb-1 text-sm font-semibold text-slate-600"
           >
             Event Title <span className="text-red-500">*</span>
           </label>
@@ -82,13 +82,13 @@ export default function GroupEvent({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
-            className="mb-4 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:bg-primary"
+            className="input mb-4"
           />
 
           {/* Event Description */}
           <label
             htmlFor="eventDescription"
-            className="mb-2 text-lg font-semibold text-gray-700"
+            className="mb-1 text-sm font-semibold text-slate-600"
           >
             Event Body <span className="text-red-500">*</span>
           </label>
@@ -99,13 +99,13 @@ export default function GroupEvent({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             required
-            className="mb-4 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:bg-primary"
+            className="input mb-4"
           ></textarea>
 
           {/* Event Date */}
           <label
             htmlFor="eventDate"
-            className="mb-2 text-lg font-semibold text-gray-700"
+            className="mb-1 text-sm font-semibold text-slate-600"
           >
             Event Date <span className="text-red-500">*</span>
           </label>
@@ -116,12 +116,12 @@ export default function GroupEvent({
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
             required
-            className="mb-4 p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:bg-primary"
+            className="input mb-4"
           />
 
           <button
             type="submit"
-            className="bg-accent w-full text-white rounded-lg p-3 transition-colors hover:bg-accentDark"
+            className="btn-primary w-full py-2.5"
           >
             Create Event
           </button>

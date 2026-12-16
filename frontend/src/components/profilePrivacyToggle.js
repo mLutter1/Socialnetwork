@@ -46,14 +46,17 @@ const ProfilePrivacyToggle = ({ initialPublicStatus, username }) => {
   };
 
   return (
-    <div className="bg-orange-100 p-4 mb-4 rounded-lg">
-      <div className="flex items-center">
-        <span className="mr-2">Make your profile public: </span>
+    <div className="rounded-xl border border-brdr bg-secondary/60 p-4">
+      <div className="flex items-center justify-between gap-4">
+        <span className="text-sm font-medium">
+          Public profile
+          <span className="block text-xs font-normal text-muted">Anyone can see your posts and info</span>
+        </span>
 
         <div
           onClick={handleToggle}
           className={`relative inline-flex items-center cursor-pointer w-14 h-8 rounded-full transition-colors ${
-            isPublic ? "bg-blue-500" : "bg-gray-300"
+            isPublic ? "bg-accent" : "bg-slate-300"
           }`}
         >
           <span
@@ -64,7 +67,7 @@ const ProfilePrivacyToggle = ({ initialPublicStatus, username }) => {
         </div>
 
         {showPopup && (
-          <div className="absolute bottom-0 left-0 p-4 mb-10 ml-10 bg-orange-100 text-black rounded shadow-lg">
+          <div className="fixed bottom-6 left-6 z-50 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 shadow-lift">
             {popupMessage}
           </div>
         )}
