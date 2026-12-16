@@ -75,6 +75,11 @@ Within the same terminal install build-essential via this terminal command
 sudo apt install build-essential
 ```
 
+## Use of AI
+The original project was built by our team at kood/Jõhvi without AI.
+
+After the project was finished, I ([@mlutter]) used [Claude](https://claude.ai) to experiment with AI and learn how to work with it. Claude was only used for the frontend redesign (colours, layout and styling of the pages), plus a small fix for a request loop on the notifications page that came up while testing the redesign. The app's features, backend and core logic were written by the team.
+
 ## Team
 - [@jvillem]
 - [@mlutter]
